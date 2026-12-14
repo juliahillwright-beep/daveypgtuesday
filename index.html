@@ -53,6 +53,35 @@
   .eyebrow { font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
   .band .eyebrow { color: #9ba1ad; }
 
+  .spiff { border: 1px solid #2a3040; border-radius: 10px; padding: 12px 16px; display: grid; gap: 10px; background: linear-gradient(90deg, color-mix(in srgb, var(--orange) 14%, transparent), transparent 60%); }
+  .spiff-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .spiff-title { font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+  .countdown { display: flex; align-items: baseline; gap: 6px; }
+  .countdown b { font-family: var(--display); font-size: 28px; color: var(--orange); line-height: 1; }
+  .countdown span { font-size: 12px; color: #9ba1ad; text-transform: uppercase; letter-spacing: 0.08em; }
+  .spiff-body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .spiff-leader { display: flex; align-items: center; gap: 12px; }
+  .spiff-leader .ava { width: 48px; height: 48px; border-color: var(--orange); }
+  .spiff-leader .nm { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.1; }
+  .spiff-leader .arr { font-family: var(--mono); font-size: 13px; color: var(--orange); }
+  .spiff-leader small { display: block; color: #9ba1ad; font-size: 12px; }
+  .spiff-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13px; }
+  .spiff-list li { display: grid; grid-template-columns: 18px 24px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .spiff-list .rk { color: #9ba1ad; font-family: var(--mono); font-size: 12px; }
+  .spiff-list .ava { width: 24px; height: 24px; border: 0; font-size: 9px; }
+  .spiff-list .v { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .spiff-list .gap { color: #9ba1ad; font-size: 11.5px; margin-left: 6px; }
+  .spiff-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: #9ba1ad; }
+  .spiff-btns { display: flex; gap: 6px; }
+  .spiff-foot button { padding: 5px 10px; font-size: 12.5px; background: transparent; color: #f3f1ec; border-color: #3a4152; }
+  .spiff-editor { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 12px; padding-top: 6px; border-top: 1px solid #2a3040; }
+  .spiff-editor label { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .spiff-editor label span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .spiff-editor input { width: 96px; height: 30px; font: 13px var(--mono); text-align: right; padding: 0 8px; border: 1px solid #3a4152; border-radius: 6px; background: #1c2130; color: #f3f1ec; -moz-appearance: textfield; }
+  .spiff-editor input::-webkit-outer-spin-button, .spiff-editor input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .spiff-editor input[type="date"] { width: auto; text-align: left; font-family: var(--body); }
+  .spiff-editor .wide { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 12.5px; color: #9ba1ad; }
+  @media (max-width: 700px) { .spiff-body { grid-template-columns: 1fr; } }
   .top { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: stretch; }
   .rules { border: 1px solid #2a3040; border-radius: 10px; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; }
   .rule { display: flex; align-items: baseline; gap: 10px; }
@@ -75,13 +104,16 @@
   .leader .who small { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; }
   .meal { font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: var(--orange-ink); padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
 
-  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 50px 50px 50px 46px; gap: 6px; padding: 8px 12px 4px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; text-align: center; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) repeat(var(--ncols, 3), var(--colw, 50px)) 46px; gap: 6px; padding: 8px 12px 4px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; text-align: center; }
   .cols span:first-child { text-align: left; }
-  .rep { display: grid; grid-template-columns: minmax(0, 1fr) 50px 50px 50px 46px; gap: 6px; align-items: center; padding: 7px 12px; border-top: 1px solid var(--line); }
+  .rep { display: grid; grid-template-columns: minmax(0, 1fr) repeat(var(--ncols, 3), var(--colw, 50px)) 46px; gap: 6px; align-items: center; padding: 7px 12px; border-top: 1px solid var(--line); }
   .rep.lead { background: var(--win-bg); }
   .rep .nm { min-width: 0; display: flex; align-items: center; gap: 9px; font-weight: 500; }
   .rep .nm .ava { width: 34px; height: 34px; font-size: 12px; }
-  .rep .nm span { overflow-wrap: anywhere; line-height: 1.2; }
+  .rep .nm span { overflow-wrap: break-word; line-height: 1.2; min-width: 0; }
+  .rep .nm { min-width: 110px; }
+  :root.many-cats .teams { grid-template-columns: repeat(auto-fit, minmax(min(100%, 470px), 1fr)); }
+  :root.many-cats .cols { font-size: 10px; letter-spacing: 0.04em; }
   .rep.lead .ava { border-color: var(--orange); }
   .rep input { width: 100%; height: 34px; text-align: center; font-family: var(--mono); font-size: 15px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); border-radius: 6px; padding: 0 2px; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
   .rep input::-webkit-outer-spin-button, .rep input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -89,6 +121,32 @@
   input::placeholder { color: var(--line); opacity: 1; }
   .rep .pts { font-family: var(--display); font-size: 22px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 
+  .records .rec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .rec { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; background: var(--surface-2); position: relative; }
+  .rec.fresh { border-color: var(--orange); background: var(--win-bg); }
+  .rec .t { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; grid-column: 1 / -1; }
+  .rec .ava { width: 44px; height: 44px; }
+  .rec .who { min-width: 0; }
+  .rec .who b { display: block; font-weight: 600; overflow-wrap: break-word; }
+  .rec .who small { color: var(--muted); font-size: 12px; }
+  .rec .v { font-family: var(--display); font-size: 28px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .rec .v small { display: block; font-family: var(--body); font-weight: 500; font-size: 11px; color: var(--muted); letter-spacing: 0; text-align: right; }
+  .rec .ed { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; padding: 0; border-radius: 6px; font-size: 12px; color: var(--muted); background: transparent; border-color: transparent; }
+  .rec:hover .ed { border-color: var(--line); }
+  .rec.empty { grid-template-columns: 1fr; color: var(--muted); font-size: 13px; }
+  .rec-weeks ol { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .rec-weeks li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; font-size: 13.5px; align-items: baseline; }
+  .rec-weeks .d { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .rec-weeks .w { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; }
+  .rec-weeks .w .ava { width: 20px; height: 20px; border: 0; font-size: 8px; }
+  .rec-weeks .w small { color: var(--muted); }
+  .rec-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 10px; padding-top: 10px; border-top: 1px solid var(--line); align-items: end; }
+  .rec-form label { display: grid; gap: 4px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .rec-form input, .rec-form select { height: 36px; font: 14px var(--body); padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); color: var(--fg); }
+  .rec-form .row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .rec-status { font-size: 13px; color: var(--muted); min-height: 1em; }
+  .rec-status.ok { color: var(--orange-ink); font-weight: 600; }
   .gen { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 12px; }
   .gen h3 { margin: 0; font-family: var(--display); font-size: 18px; letter-spacing: -0.02em; }
   .gen p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 70ch; }
@@ -99,14 +157,17 @@
   details.gen summary::before { content: "▸"; color: var(--orange); font-size: 14px; }
   details[open].gen summary::before { content: "▾"; }
   details.gen summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
-  .cat-grid { display: grid; grid-template-columns: 60px minmax(0, 1.6fr) 90px 80px minmax(0, 2fr); gap: 8px 10px; align-items: center; }
+  .cat-grid { display: grid; grid-template-columns: 40px minmax(0, 1.6fr) 90px 80px 90px minmax(0, 2fr) 34px; gap: 8px 10px; align-items: center; }
   .cat-grid .ch { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
   .cat-grid input { width: 100%; height: 36px; font: 14px var(--body); padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); color: var(--fg); }
   .cat-grid input.pt { font-family: var(--mono); text-align: center; -moz-appearance: textfield; }
   .cat-grid input.pt::-webkit-outer-spin-button, .cat-grid input.pt::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .cat-grid input:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
   .cat-grid .n { font-family: var(--display); font-weight: 800; color: var(--orange); font-size: 20px; }
-  @media (max-width: 700px) { .cat-grid { grid-template-columns: 40px minmax(0, 1fr) 70px 64px; } .cat-grid .desc, .cat-grid .ch.desc { display: none; } }
+  .cat-grid .once { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 11px; color: var(--muted); } .cat-grid .once input { width: auto; height: auto; accent-color: var(--orange); }
+  .cat-grid .rm { height: 34px; width: 34px; padding: 0; color: var(--muted); } .cat-grid .rm:hover { color: var(--orange-ink); }
+  .cat-grid.many { font-size: 13px; }
+  @media (max-width: 700px) { .cat-grid { grid-template-columns: 30px minmax(0, 1fr) 64px 56px 34px; } .cat-grid .desc, .cat-grid .ch.desc, .cat-grid .once, .cat-grid .ch.once { display: none; } }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .winners { display: flex; flex-wrap: wrap; gap: 10px; }
   .winners .w { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; background: var(--surface-2); padding: 4px 10px 4px 4px; border-radius: 999px; }
@@ -123,8 +184,7 @@
   .confirm { display: flex; gap: 8px; align-items: center; }
 
   @media (max-width: 900px) { .teams { grid-template-columns: 1fr; } .top { grid-template-columns: 1fr; } }
-.teams .team { max-width: 760px; }
-  .rep, .cols { grid-template-columns: minmax(0, 1fr) 64px 64px 64px 56px; }
+  :root { --colw: 64px; } .teams .team { max-width: 760px; } .rep, .cols { grid-template-columns: minmax(0, 1fr) repeat(var(--ncols, 3), var(--colw, 64px)) 56px; }
 </style>
 <style>body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
 </head>
@@ -141,6 +201,18 @@
       </div>
       <div class="eyebrow">Weekly spiff · most points on the team · $50 meal expensed</div>
     </div>
+    <section class="spiff" id="spiff" hidden>
+      <div class="spiff-head">
+        <div><div class="eyebrow">Bonus spiff · 2 NBA tickets</div><div class="spiff-title">Most net-new ARR closed through <span id="spiff-end"></span></div></div>
+        <div class="countdown"><b id="spiff-days">—</b><span>days left</span></div>
+      </div>
+      <div class="spiff-body">
+        <div class="spiff-leader" id="spiff-leader"></div>
+        <ol class="spiff-list" id="spiff-list"></ol>
+      </div>
+      <div class="spiff-foot"><span id="spiff-asof"></span><span class="spiff-btns"><button id="spiff-refresh" hidden>Refresh</button><button id="spiff-edit">Update ARR</button></span></div>
+      <div class="spiff-editor" id="spiff-editor" hidden></div>
+    </section>
     <div class="top">
       <div class="rules" aria-label="Point values" id="rules"></div>
       <div class="overall">
@@ -158,12 +230,25 @@
 <div class="page">
   <section class="teams" id="teams"></section>
 
+  <section class="gen records" id="records" hidden>
+    <div class="rec-head">
+      <div><h3>Record Book</h3><p id="rec-sub">All-time bests across PG Tuesdays.</p></div>
+      <div class="actions" id="rec-actions"></div>
+    </div>
+    <div class="rec-grid" id="rec-grid"></div>
+    <div class="rec-weeks"><div class="eyebrow">Weekly winners</div><ol id="rec-weeks"></ol></div>
+    <div class="rec-form" id="rec-form" hidden></div>
+    <div id="rec-status" class="rec-status"></div>
+  </section>
+
   <details class="gen" id="cat-editor">
     <summary><h3>This week's point system</h3><span class="eyebrow">Edit categories, labels and point values</span></summary>
     <p>Change the names and points when the plan changes. Column headers, the rules strip, and the ChatGPT prompt all update instantly. Counts already entered stay with their column.</p>
     <div class="cat-grid" id="cat-grid"></div>
     <div class="actions">
+      <button id="cat-add">+ Add category</button>
       <button id="cat-default">Restore this week's defaults</button>
+      <span id="cat-status" class="rec-status"></span>
     </div>
   </details>
 
@@ -203,18 +288,31 @@
         ]
     }
 ];
-  const DEFAULT_CATS = [
-    { key: "c1", name: "NN Meetings", label: "NNM", pts: 3, desc: "Net new meetings booked" },
-    { key: "c2", name: "PAM", label: "PAM", pts: 2, desc: "Pipeline Activation Meeting" },
-    { key: "c3", name: "Partner Meetings", label: "Partner", pts: 1, desc: "Meetings with partners" },
-  ];
-  const KEY = "pg-tuesday-v1", CAT_KEY = "pg-tuesday-cats-v1";
+  const DEFAULT_CATS = [{"key": "c1", "name": "NN Meetings", "label": "NNM", "pts": 3, "desc": "Net new meetings booked"}, {"key": "c2", "name": "Deal Advancement or CW", "label": "Adv/CW", "pts": 2, "desc": "Stage advancement or closed-won"}, {"key": "c3", "name": "Partner Meetings", "label": "Partner", "pts": 1, "desc": "Meetings with partners"}];
+  const KEY = "pg-tuesday-v1", CAT_KEY = "pg-tuesday-cats-v2";
   let CATS;
-  try { CATS = JSON.parse(localStorage.getItem(CAT_KEY)); } catch (e) {}
-  if (!Array.isArray(CATS) || CATS.length !== 3) CATS = DEFAULT_CATS.map(c => ({ ...c }));
-  const saveCats = () => { try { localStorage.setItem(CAT_KEY, JSON.stringify(CATS)); } catch (e) {} };
+  try { const st = JSON.parse(localStorage.getItem(CAT_KEY)); if (st && st.defaults === JSON.stringify(DEFAULT_CATS)) CATS = st.cats; } catch (e) {}
+  if (!Array.isArray(CATS) || !CATS.length) CATS = DEFAULT_CATS.map(c => ({ ...c }));
+  // Point system is shared: edits by an editor are written to the artifact's database and appear live for everyone.
+  let catsDb = null, catsCanWrite = true, catsSaveTimer = null, catsLastWritten = "";
+  const catsStatus = (t, ok) => { const e = document.getElementById("cat-status"); if (e) { e.textContent = t; e.classList.toggle("ok", !!ok); } };
+  const saveCats = () => {
+    try { localStorage.setItem(CAT_KEY, JSON.stringify({ defaults: JSON.stringify(DEFAULT_CATS), cats: CATS })); } catch (e) {}
+    if (!catsDb || !catsCanWrite) return;
+    clearTimeout(catsSaveTimer);
+    catsSaveTimer = setTimeout(async () => {
+      const body = JSON.stringify(CATS);
+      if (body === catsLastWritten) return;
+      try { await catsDb.doc("config/cats").set({ cats: JSON.parse(body), updatedAt: new Date().toISOString() }); catsLastWritten = body; catsStatus("Shared with everyone · saved " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), true); }
+      catch (e) { catsStatus(e && e.code === "invalid_argument" ? "You can view the point system but not change it here." : "Couldn't share the change (" + ((e && e.code) || "error") + "); it's saved in this browser only."); }
+    }, 500);
+  };
+  const setCatsReadOnly = ro => {
+    document.querySelectorAll("#cat-grid input, #cat-grid button, #cat-add, #cat-default").forEach(el => { el.disabled = ro; });
+  };
+  const applyCols = () => { const n = CATS.length; document.documentElement.classList.toggle("many-cats", n > 3); document.documentElement.style.setProperty("--ncols", n); document.documentElement.style.setProperty("--colw", n > 4 ? "42px" : n > 3 ? "46px" : "50px"); };
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
-  const catTitle = c => `${c.name} (${c.pts} pt${c.pts === 1 ? "" : "s"} each)`;
+  const catTitle = c => `${c.name} (${c.pts} pt${c.pts === 1 ? "" : "s"}${c.once ? ", one time" : " each"})`;
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const initials = n => n.split(" ").map(w => w[0]).join("").toUpperCase();
   const avatar = (n, cls = "ava") => AVATARS[slug(n)]
@@ -225,13 +323,14 @@
   let state = {};
   try { localStorage.removeItem(KEY); } catch (e) {}
   const save = () => {};
-  const get = (rep, cat) => Math.max(0, parseInt((state[rep] || {})[cat], 10) || 0);
+  const get = (rep, cat) => { const c = CATS.find(x => x.key === cat); const v = Math.max(0, parseInt((state[rep] || {})[cat], 10) || 0); return c && c.once ? Math.min(1, v) : v; };
   const points = rep => CATS.reduce((s, c) => s + get(rep, c.key) * c.pts, 0);
   const today = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-  document.getElementById("dateline").textContent = today + " · points update as you type";
+  document.getElementById("dateline").textContent = today;
 
   const teamsEl = document.getElementById("teams");
   function build() {
+    applyCols();
     teamsEl.innerHTML = "";
     for (const t of TEAMS) {
       const sec = document.createElement("div");
@@ -247,7 +346,7 @@
         const row = document.createElement("div");
         row.className = "rep"; row.dataset.rep = rep;
         row.innerHTML = `<div class="nm">${avatar(rep)}<span>${rep}</span></div>` +
-          CATS.map(c => `<input type="number" min="0" inputmode="numeric" id="${slug(rep)}-${c.key}" data-rep="${rep}" data-cat="${c.key}" value="${get(rep, c.key)}">`).join("") +
+          CATS.map(c => `<input type="number" min="0" ${c.once ? 'max="1"' : ''} inputmode="numeric" id="${slug(rep)}-${c.key}" data-rep="${rep}" data-cat="${c.key}" value="${get(rep, c.key)}">`).join("") +
           `<span class="pts" id="pts-${slug(rep)}">0</span>`;
         rows.appendChild(row);
       }
@@ -262,30 +361,191 @@
       document.querySelectorAll(`input[data-cat="${c.key}"]`).forEach(el => el.setAttribute("aria-label", `${el.dataset.rep}: ${catTitle(c)}`));
     }
     document.getElementById("rules").innerHTML = CATS.map(c =>
-      `<div class="rule"><b>${c.pts}</b><div>${esc(c.name)}<small>${esc(c.desc || "")}</small></div></div>`).join("");
+      `<div class="rule"><b>${c.pts}</b><div>${esc(c.name)}${c.once ? ' <span style="font-size:11px;color:var(--orange);letter-spacing:.06em;text-transform:uppercase">one time</span>' : ""}<small>${esc(c.desc || "")}</small></div></div>`).join("");
     const g = document.getElementById("cat-grid");
-    if (!g.dataset.built) {
-      g.dataset.built = "1";
-      g.innerHTML = `<span class="ch">#</span><span class="ch">Category name</span><span class="ch">Short label</span><span class="ch">Points</span><span class="ch desc">Description</span>` +
+    const sig = CATS.map(c => c.key).join(",");
+    if (g.dataset.sig !== sig) {
+      g.dataset.sig = sig;
+      g.classList.toggle("many", CATS.length > 4);
+      g.innerHTML = `<span class="ch">#</span><span class="ch">Category name</span><span class="ch">Short label</span><span class="ch">Points</span><span class="ch once">One time</span><span class="ch desc">Description</span><span></span>` +
         CATS.map((c, i) => `<span class="n">${i + 1}</span>
           <input id="cat-${c.key}-name" data-key="${c.key}" data-f="name" placeholder="Category name">
           <input id="cat-${c.key}-label" data-key="${c.key}" data-f="label" maxlength="8" placeholder="Label">
           <input id="cat-${c.key}-pts" data-key="${c.key}" data-f="pts" class="pt" type="number" min="0" step="1">
-          <input id="cat-${c.key}-desc" data-key="${c.key}" data-f="desc" class="desc" placeholder="Optional detail">`).join("");
+          <label class="once" title="Can only be earned once per rep"><input type="checkbox" id="cat-${c.key}-once" data-key="${c.key}" data-f="once"> once</label>
+          <input id="cat-${c.key}-desc" data-key="${c.key}" data-f="desc" class="desc" placeholder="Optional detail">
+          <button class="rm" data-rm="${c.key}" title="Remove category" ${CATS.length <= 1 ? "disabled" : ""}>×</button>`).join("");
     }
-    for (const c of CATS) for (const f of ["name", "label", "pts", "desc"]) {
+    for (const c of CATS) for (const f of ["name", "label", "pts", "desc", "once"]) {
       const el = document.getElementById(`cat-${c.key}-${f}`);
-      if (el && document.activeElement !== el) el.value = c[f] ?? "";
+      if (!el) continue;
+      if (f === "once") el.checked = !!c.once; else if (document.activeElement !== el) el.value = c[f] ?? "";
     }
+    if (!catsCanWrite) setCatsReadOnly(true);
   }
+  document.getElementById("cat-grid").addEventListener("click", e => {
+    const b = e.target.closest("button[data-rm]"); if (!b || CATS.length <= 1) return;
+    CATS = CATS.filter(c => c.key !== b.dataset.rm); saveCats(); build(); render();
+  });
+  document.getElementById("cat-add").addEventListener("click", () => {
+    const key = "c" + (Math.max(0, ...CATS.map(c => parseInt(c.key.slice(1), 10) || 0)) + 1);
+    CATS.push({ key, name: "New category", label: "New", pts: 1, desc: "" }); saveCats(); build(); render();
+    const el = document.getElementById(`cat-${key}-name`); if (el) { el.focus(); el.select(); }
+  });
   document.getElementById("cat-grid").addEventListener("input", e => {
     const el = e.target, c = CATS.find(x => x.key === el.dataset.key); if (!c) return;
+    if (el.dataset.f === "once") { c.once = el.checked; saveCats(); build(); render(); return; }
     c[el.dataset.f] = el.dataset.f === "pts" ? Math.max(0, parseInt(el.value, 10) || 0) : el.value;
     saveCats(); renderCats(); render();
   });
   document.getElementById("cat-default").addEventListener("click", () => {
-    CATS = DEFAULT_CATS.map(c => ({ ...c })); saveCats(); renderCats(); render();
+    CATS = DEFAULT_CATS.map(c => ({ ...c })); saveCats(); build(); render();
   });
+
+  // ---- Record Book: all-time bests, kept in the artifact's shared database ----
+  const RECORDS = false;
+  const catMatch = re => CATS.find(c => re.test(c.name) || re.test(c.label || ""));
+  const BUILTIN = [
+    { key: "nnm_day",  title: "Most net-new meetings in one Tuesday", unit: "NNMs", stat: s => { const c = catMatch(/net.?new|^nnm$/i); return c ? get(s.r, c.key) : null; } },
+    { key: "pts_day",  title: "Most points in one Tuesday",           unit: "pts",  stat: s => s.p },
+    { key: "cw_day",   title: "Most CW deals in one Tuesday",         unit: "CW",   stat: s => { const c = catMatch(/\bcw\b|closed/i); return c ? get(s.r, c.key) : null; } },
+    { key: "team_day", title: "Highest team total in one Tuesday",    unit: "pts",  team: true },
+  ];
+  let recDb = null, recUser = null, recCanWrite = false, recDocs = {}, recWeeks = [], recFresh = new Set();
+  const recEl = id => document.getElementById(id);
+  const recStatus = (t, ok) => { const e = recEl("rec-status"); e.textContent = t; e.classList.toggle("ok", !!ok); };
+  const todayKey = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const niceDate = k => new Date(k + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+
+  function renderRecords() {
+    const g = recEl("rec-grid");
+    const keys = [...BUILTIN.map(b => b.key), ...Object.keys(recDocs).filter(k => !BUILTIN.some(b => b.key === k)).sort()];
+    g.innerHTML = keys.map(k => {
+      const d = recDocs[k], meta = BUILTIN.find(b => b.key === k) || {};
+      const title = esc((d && d.title) || meta.title || k);
+      const edit = recCanWrite ? `<button class="ed" data-edit="${k}" title="Edit record">✎</button>` : "";
+      if (!d || !d.holder) return `<div class="rec empty"><span class="t">${title}</span>No record yet${edit}</div>`;
+      return `<div class="rec${recFresh.has(k) ? " fresh" : ""}"><span class="t">${title}</span>${avatar(d.holder)}<div class="who"><b>${esc(d.holder)}</b><small>${d.date ? niceDate(d.date) : ""}${d.note ? " · " + esc(d.note) : ""}</small></div><div class="v">${esc(d.value)}<small>${esc(d.unit || meta.unit || "")}</small></div>${edit}</div>`;
+    }).join("");
+    recEl("rec-weeks").innerHTML = recWeeks.length ? recWeeks.map(w =>
+      `<li><span class="d">${niceDate(w.date)}</span><span>${(w.winners || []).map(x => `<span class="w">${avatar(x.name)}${esc(x.name)}<small>${esc(x.team)} · ${x.pts}</small></span>`).join("")}</span></li>`).join("")
+      : `<li style="grid-template-columns:1fr;color:var(--muted)">No Tuesdays locked in yet.</li>`;
+    recEl("rec-actions").innerHTML = recCanWrite
+      ? `<button id="rec-lock" class="primary">Lock in today's results</button><button id="rec-add">+ Add milestone</button>` : "";
+  }
+
+  function todayStats() {
+    const out = [];
+    for (const t of TEAMS) {
+      const scored = t.reps.map(r => ({ r, p: points(r), team: t.name }));
+      out.push(...scored);
+    }
+    return out;
+  }
+
+  async function lockIn() {
+    if (!recDb) return;
+    const stats = todayStats(), date = todayKey(), news = [];
+    if (!stats.some(s => s.p > 0)) { recStatus("Nothing to lock in yet: no points on the board."); return; }
+    recStatus("Locking in…");
+    try {
+      for (const b of BUILTIN) {
+        let best = null;
+        if (b.team) {
+          for (const t of TEAMS) { const v = t.reps.reduce((a, r) => a + points(r), 0); if (v > 0 && (!best || v > best.v)) best = { v, holder: t.name + " team" }; }
+        } else {
+          for (const s of stats) { const v = b.stat(s); if (v != null && v > 0 && (!best || v > best.v)) best = { v, holder: s.r }; }
+        }
+        if (!best) continue;
+        const cur = recDocs[b.key];
+        if (!cur || !cur.holder || best.v > (+cur.value || 0)) {
+          await recDb.doc("records/" + b.key).set({ title: b.title, unit: b.unit, holder: best.holder, value: best.v, date, previous: cur && cur.holder ? { holder: cur.holder, value: cur.value, date: cur.date } : null, builtin: true });
+          news.push(`${best.holder}: ${best.v} ${b.unit}`); recFresh.add(b.key);
+        }
+      }
+      await recDb.doc("weeks/" + date).set({ date, winners: winners.map(w => ({ team: w.team, name: w.name, pts: w.pts })), top: stats.sort((a, b) => b.p - a.p)[0] });
+      recStatus(news.length ? "New record" + (news.length > 1 ? "s" : "") + ": " + news.join(" · ") : "Locked in. No records broken today.", news.length > 0);
+    } catch (e) { recStatus("Couldn't save (" + (e && e.code || "error") + "). Try again in a moment."); }
+  }
+
+  function showRecForm(key) {
+    const d = key ? (recDocs[key] || {}) : {}, meta = BUILTIN.find(b => b.key === key) || {};
+    const f = recEl("rec-form"); f.hidden = false;
+    const reps = TEAMS.flatMap(t => t.reps);
+    f.innerHTML = `
+      <label>Milestone<input id="rf-title" value="${esc(d.title || meta.title || "")}" ${key && meta.title ? "readonly" : ""} placeholder="e.g. First Core Industry close"></label>
+      <label>Holder<input id="rf-holder" list="rf-reps" value="${esc(d.holder || "")}" placeholder="Rep or team"><datalist id="rf-reps">${reps.map(r => `<option value="${esc(r)}">`).join("")}${TEAMS.map(t => `<option value="${esc(t.name)} team">`).join("")}</datalist></label>
+      <label>Value<input id="rf-value" type="number" step="1" value="${d.value ?? ""}"></label>
+      <label>Unit<input id="rf-unit" value="${esc(d.unit || meta.unit || "")}" placeholder="NNMs, pts, $"></label>
+      <label>Date<input id="rf-date" type="date" value="${d.date || todayKey()}"></label>
+      <label>Note<input id="rf-note" value="${esc(d.note || "")}" placeholder="optional"></label>
+      <div class="row"><button id="rf-save" class="primary">${key ? "Save" : "Add milestone"}</button>${key && !meta.title ? `<button id="rf-del" class="danger">Remove</button>` : ""}<button id="rf-cancel">Cancel</button></div>`;
+    f.onclick = async e => {
+      if (e.target.id === "rf-cancel") { f.hidden = true; return; }
+      if (e.target.id === "rf-del") { try { await recDb.doc("records/" + key).delete(); f.hidden = true; recStatus("Milestone removed."); } catch (err) { recStatus("Couldn't remove (" + (err.code || "error") + ")."); } return; }
+      if (e.target.id !== "rf-save") return;
+      const title = recEl("rf-title").value.trim(), holder = recEl("rf-holder").value.trim();
+      if (!title || !holder) { recStatus("Milestone and holder are required."); return; }
+      const id = key || ("m_" + slug(title).slice(0, 40) + "_" + Date.now().toString(36));
+      const body = { title, holder, value: recEl("rf-value").value === "" ? "" : +recEl("rf-value").value, unit: recEl("rf-unit").value.trim(), date: recEl("rf-date").value, note: recEl("rf-note").value.trim(), builtin: !!meta.title };
+      try { await recDb.doc("records/" + id).set(body); f.hidden = true; recStatus("Saved."); } catch (err) { recStatus("Couldn't save (" + (err.code || "error") + ")."); }
+    };
+    f.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  if (RECORDS) {
+    recEl("records").hidden = false;
+    renderRecords();
+  }
+  if (RECORDS) {
+    recEl("records").addEventListener("click", e => {
+      const ed = e.target.closest("button[data-edit]");
+      if (ed) return showRecForm(ed.dataset.edit);
+      if (e.target.id === "rec-add") return showRecForm(null);
+      if (e.target.id === "rec-lock") {
+        recEl("rec-actions").innerHTML = `<span style="font-size:13px;color:var(--muted)">Save today's results to the record book?</span><button id="rec-yes" class="primary">Yes, lock in</button><button id="rec-no">Not yet</button>`;
+      } else if (e.target.id === "rec-yes") { lockIn().then(renderRecords); }
+      else if (e.target.id === "rec-no") renderRecords();
+    });
+  }
+  {
+    (async () => {
+      if (!(window.claude && window.claude.use)) { if (RECORDS) recStatus("Record book syncs only on the Claude-hosted page."); return; }
+      recDb = await window.claude.use("db");
+      if (!recDb) { if (RECORDS) recStatus("Record book isn't available in this view."); catsStatus("Shared point system isn't available in this view; using this browser's copy."); return; }
+      recUser = await window.claude.use("user");
+      const cw = recUser ? await recUser.can("data.write") : null;
+      recCanWrite = cw !== false;
+      if (RECORDS) renderRecords();
+      // live, shared point system
+      catsDb = recDb; catsCanWrite = recCanWrite;
+      if (!catsCanWrite) { setCatsReadOnly(true); catsStatus("Shared point system · only editors can change it; updates appear here live."); }
+      else catsStatus("Shared with everyone · changes save automatically.");
+      recDb.doc("config/cats").onSnapshot(snap => {
+        if (snap.metadata.hasPendingWrites) return;
+        const d = snap.exists ? snap.data() : null;
+        if (d && Array.isArray(d.cats) && d.cats.length) {
+          const incoming = JSON.stringify(d.cats);
+          if (incoming !== JSON.stringify(CATS)) { CATS = d.cats.map(c => ({ ...c })); catsLastWritten = incoming; try { localStorage.setItem(CAT_KEY, JSON.stringify({ defaults: JSON.stringify(DEFAULT_CATS), cats: CATS })); } catch (e) {} build(); render(); }
+          else catsLastWritten = incoming;
+          if (d.updatedAt && !snap.metadata.fromCache) catsStatus((catsCanWrite ? "Shared with everyone · " : "Shared point system · ") + "last updated " + new Date(d.updatedAt).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }));
+        } else if (snap.exists === false && catsCanWrite && !snap.metadata.fromCache) {
+          saveCats(); // first editor to open the page seeds the shared copy
+        }
+      }, () => { catsStatus("Shared point system unavailable right now; using this browser's copy."); });
+      if (!RECORDS) return;
+      let loaded = false;
+      const timer = setTimeout(() => { if (!loaded) recStatus("Record book is taking a while to load…"); }, 10000);
+      recDb.collection("records").onSnapshot(snap => {
+        recDocs = {}; snap.docs.forEach(d => { recDocs[d.id] = d.data(); });
+        if (!snap.metadata.fromCache) { loaded = true; clearTimeout(timer); if (recEl("rec-status").textContent.startsWith("Record book is taking")) recStatus(""); }
+        renderRecords();
+      }, err => { recStatus(err.code === "revoked" ? "Record book access changed; reload to continue." : "Record book unavailable right now."); });
+      recDb.collection("weeks").orderBy("date", "desc").limit(12).onSnapshot(snap => {
+        recWeeks = snap.docs.map(d => d.data()); renderRecords();
+      }, () => {});
+    })();
+  }
 
   let winners = [];
   function render() {
@@ -342,7 +602,9 @@
   teamsEl.addEventListener("input", e => {
     const el = e.target; if (!el.matches("input")) return;
     state[el.dataset.rep] = state[el.dataset.rep] || {};
-    state[el.dataset.rep][el.dataset.cat] = Math.max(0, parseInt(el.value, 10) || 0);
+    const cat = CATS.find(x => x.key === el.dataset.cat);
+    let v = Math.max(0, parseInt(el.value, 10) || 0); if (cat && cat.once && v > 1) { v = 1; el.value = 1; }
+    state[el.dataset.rep][el.dataset.cat] = v;
     save(); render();
     document.getElementById("saved").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + " · counts clear when the page is reopened.";
   });
@@ -375,6 +637,108 @@
   function restoreReset() { resetArea.innerHTML = `<button class="danger" id="reset">Reset all counts to 0</button>`; }
 
   build(); render();
+
+  // ---- NBA tickets spiff: most net-new ARR closed through the deadline ----
+  // SPIFF.seed = ARR per rep as last pulled from Salesforce; edits on the page are saved in this browser.
+  const SPIFF = null;
+  if (SPIFF) {
+    const SKEY = "pg-tuesday-spiff-v1";
+    let sp = null;
+    try { sp = JSON.parse(localStorage.getItem(SKEY)); } catch (e) {}
+    if (!sp || sp.seedAsOf !== SPIFF.asOf) sp = { seedAsOf: SPIFF.asOf, asOf: SPIFF.asOf, start: SPIFF.start, end: SPIFF.end, arr: { ...SPIFF.seed } };
+    const saveSp = () => { try { localStorage.setItem(SKEY, JSON.stringify(sp)); } catch (e) {} };
+    const allReps = TEAMS.flatMap(t => t.reps);
+    const money = n => "$" + Math.round(n).toLocaleString();
+    const fmtDate = s => new Date(s + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    const el = id => document.getElementById(id);
+    el("spiff").hidden = false;
+    let liveStatus = "";
+
+    function renderSpiff() {
+      el("spiff-end").textContent = fmtDate(sp.end);
+      const days = Math.ceil((new Date(sp.end + "T23:59:59") - new Date()) / 86400000);
+      el("spiff-days").textContent = days > 0 ? days : 0;
+      el("spiff-days").nextElementSibling.textContent = days > 0 ? (days === 1 ? "day left" : "days left") : "closed";
+      const ranked = allReps.map(r => ({ r, v: Math.max(0, +sp.arr[r] || 0) })).sort((a, b) => b.v - a.v);
+      const top = ranked[0], second = ranked[1];
+      if (!top || top.v === 0) {
+        el("spiff-leader").innerHTML = `<div><div class="nm" style="color:#9ba1ad;font-weight:600">No closed ARR yet</div><small>Update ARR below as deals close</small></div>`;
+      } else {
+        const tied = ranked.filter(x => x.v === top.v);
+        el("spiff-leader").innerHTML = tied.length > 1
+          ? `<div><div class="nm">Tied: ${tied.map(x => x.r.split(" ")[0]).join(", ")}</div><div class="arr">${money(top.v)} each</div></div>`
+          : `${avatar(top.r)}<div><div class="nm">${top.r}</div><div class="arr">${money(top.v)} net-new ARR</div><small>${second && second.v > 0 ? "leads by " + money(top.v - second.v) + " over " + second.r.split(" ")[0] : "only rep on the board"} · ${TEAMS.find(t => t.reps.includes(top.r)).name}</small></div>`;
+      }
+      el("spiff-list").innerHTML = ranked.filter(x => x.v > 0).slice(1, 5).map((x, i) =>
+        `<li><span class="rk">${i + 2}</span>${avatar(x.r)}<span>${x.r}</span><span class="v">${money(x.v)}<span class="gap">−${money(top.v - x.v)}</span></span></li>`).join("")
+        || `<li style="grid-template-columns:1fr;color:#9ba1ad">Chasers appear here once more deals close.</li>`;
+      el("spiff-asof").textContent = liveStatus || (`As of ${fmtDate(sp.asOf)}` + (sp.asOf !== SPIFF.asOf ? " (edited on this page)" : " (Salesforce)"));
+    }
+
+    function buildEditor() {
+      const ed = el("spiff-editor");
+      ed.innerHTML = `<div class="wide">Enter each rep's closed-won net-new ARR for the window. <label>Window start <input type="date" id="sp-start" value="${sp.start}"></label><label>Deadline <input type="date" id="sp-end" value="${sp.end}"></label></div>` +
+        allReps.map(r => `<label>${avatar(r, "ava").replace('class="ava"', 'class="ava" style="width:26px;height:26px;border:0"')}<span>${r}</span><input type="number" min="0" step="100" id="sp-${slug(r)}" data-rep="${r}" value="${Math.round(+sp.arr[r] || 0)}"></label>`).join("");
+    }
+    buildEditor();
+    el("spiff-edit").addEventListener("click", () => {
+      const ed = el("spiff-editor"); ed.hidden = !ed.hidden;
+      el("spiff-edit").textContent = ed.hidden ? "Update ARR" : "Done";
+    });
+    el("spiff-editor").addEventListener("input", e => {
+      const t = e.target;
+      if (t.id === "sp-start") sp.start = t.value || sp.start;
+      else if (t.id === "sp-end") sp.end = t.value || sp.end;
+      else if (t.dataset.rep) sp.arr[t.dataset.rep] = Math.max(0, parseFloat(t.value) || 0);
+      else return;
+      sp.asOf = new Date().toISOString().slice(0, 10);
+      saveSp(); renderSpiff();
+    });
+    renderSpiff();
+
+    // Live refresh from Salesforce through the viewer's connector (runs on every page load, plus the Refresh button).
+    const SF = SPIFF.salesforce;
+    if (SF) (async () => {
+      const mcp = (window.claude && window.claude.use) ? await window.claude.use("mcp") : null;
+      if (!mcp) return; // not available in this view: the seeded/edited numbers stay
+      const q = s => s.replace(/'/g, "\\'");
+      const sfName = r => (SF.aliases || {})[r] || r;
+      const buildSoql = () => `SELECT Owner.Name, SUM(${SF.field}) amt FROM Opportunity WHERE IsWon = true AND Type != 'Cancel' AND ${SF.field} > 0 AND CloseDate >= ${sp.start} AND CloseDate <= ${sp.end} AND Owner.Name IN (${allReps.map(r => `'${q(sfName(r))}'`).join(",")}) GROUP BY Owner.Name`;
+      const setStatus = (t, isErr) => { liveStatus = t; el("spiff-asof").textContent = t; el("spiff-asof").style.color = isErr ? "#ffb4a2" : ""; };
+      let busy = false;
+      async function refresh() {
+        if (busy) return; busy = true;
+        setStatus("Refreshing from Salesforce…");
+        try {
+          const res = await mcp.callTool(SF.server, SF.tool, { soql: buildSoql() }, { cache: { refresh: true } });
+          let data = res.payload;
+          if (typeof data === "string") { try { data = JSON.parse(data); } catch (e) {} }
+          const records = (data && data.records) || [];
+          const byName = {}; for (const r of records) byName[r.Name] = +r.amt || 0;
+          for (const r of allReps) sp.arr[r] = Math.max(0, byName[sfName(r)] || 0);
+          sp.asOf = new Date().toISOString().slice(0, 10); saveSp();
+          const when = res.cache && res.cache.storedAt ? new Date(res.cache.storedAt) : new Date();
+          setStatus(`Live from Salesforce · ${when.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`);
+          buildEditor(); renderSpiff(); liveStatus = el("spiff-asof").textContent;
+        } catch (e) {
+          const code = e && e.code;
+          const msgs = {
+            needs_reauth: "Salesforce connection expired. Reconnect it in claude.ai Settings → Connectors, then refresh.",
+            server_not_connected: "Connect the Salesforce (Runlayer) connector in claude.ai Settings → Connectors to get live ARR.",
+            not_in_manifest: "Salesforce access was declined for this page. Allow it in the page's Permissions menu to get live ARR.",
+            approval_required: "Salesforce needs your approval. Click Refresh to allow it.",
+            blocked_by_policy: "Your org's policy blocks Salesforce calls from this page.",
+            server_unavailable: "Salesforce didn't answer. Showing last saved numbers; try Refresh.",
+            tool_error: "Salesforce rejected the query. Showing last saved numbers.",
+          };
+          setStatus((msgs[code] || "Couldn't reach Salesforce. Showing last saved numbers.") + ` (as of ${fmtDate(sp.asOf)})`, true);
+        } finally { busy = false; }
+      }
+      el("spiff-refresh").hidden = false;
+      el("spiff-refresh").addEventListener("click", refresh);
+      refresh();
+    })();
+  }
 </script>
 
 </body>
